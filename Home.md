@@ -18,6 +18,20 @@ In the case of ChIP-sequencing,  oligonucleotide adapters are then added to the 
   <img width="450" src="https://user-images.githubusercontent.com/59956254/77160502-b7906e00-6aa7-11ea-819c-1c45828e1620.PNG">
 </p>
 
+### 2. Why do we need a control in ChIP-seq experiments?
+
+During experimental steps, some artifacts can be produced and substantially increase the number of false positives. 
+
+First, in terms of chromatin fragmentation, open chromatin regions are easier to shear than are closed chromatin regions and thus the former may be associated with higher background signals. 
+
+Second, antibodies may have unrecognized cross-reactivity. 
+
+Third, there may be variable sequencing efficiency of DNA regions with different base compositions.
+
+
+
+
+
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
 <sup>[1](#myfootnote1)</sup>
