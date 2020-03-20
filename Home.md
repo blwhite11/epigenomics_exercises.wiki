@@ -17,6 +17,7 @@ In the case of ChIP-sequencing,  oligonucleotide adapters are then added to the 
 <p align="center">
   <img width="450" src="https://user-images.githubusercontent.com/59956254/77160502-b7906e00-6aa7-11ea-819c-1c45828e1620.PNG">
 </p>
+(REFERENCIA) 
 
 ### 2. Why do we need a control in ChIP-seq experiments?
 
@@ -28,12 +29,13 @@ Some artifacts can arise during experimental steps and come to mistaken conclusi
 
 * Third, there may be variable sequencing efficiency of DNA regions with different base compositions.
 
-Among the different types of controls, **nonspecific immunoglobulin G (IgG) antibodies** and **input chromatin** have been the most used. However, IgG may be less desirable in certain circumstances because of the following reasons: most IgG antibodies are not obtained from true preimmune serum from the same animal in which the specific antibody was raised; and IgG antibodies usually immunoprecipitate much less DNA than specific antibodies do, and thus limited genomic regions from the control may be overamplified during the library construction step. In this case, the resulting sequence ‘reads’ will not cover the genome as sufficiently as a background model would for peak identification. Therefore, input chromatin serves as a better control for bias in chromatin fragmentation and variations in sequencing efficiency; additionally, it provides greater and more evenly distributed coverage of the genome. However, normal IgG antibodies and input chromatin are not the appropriate controls for addressing the cross-reactivity of antibodies, which can be controlled for through
-the use of true preimmune serum or a different antibody that is specific for the same factor but recognizes a different epitope. Additional controls for antibody specificity include targeted deletion or knockdown of the factor of interest
-by RNA-mediated interference. Many mice are available with knockout of transcription factors that have important regulatory functions in the immune system (such as GATA-3, STAT4, STAT5, STAT6 and so on); these would serve as ideal controls for testing antibody specificity.
-In these cases, because expression of the protein should be diminished to background amounts, any potential DNA-binding events can be assumed to be nonspecific.
+Among the different types of controls, **nonspecific immunoglobulin G (IgG) antibodies** and **input chromatin** have been the most used ones. Additional controls for antibody specificity include targeted deletion or knockdown of the factor of interest by RNA-mediated interference. Many mice are available with knockout of transcription factors that have important regulatory functions in the immune system (such as GATA-3, STAT4, STAT5, STAT6 and so on); these would serve as ideal controls for testing antibody specificity. (REFERENCIA)
 
+### 3. Explain at which stage of a ChIP-seq processing analysis and how we combine the information of ChIP and control reads. Describe the output files we get if we are using the tool MACS2.
 
+In the **peak calling** stage of ChIP-seq analysis. Once we obtain a combined profile from the two strands (in the case of single-ended experiments), the peak caller algorithm scan for enriched sites in the genome by comparing the fold-enrichment of the signal (amount of reads) in the ChIP sample and the control sample. Thus, in this step we use the **input DNA** to "adjust" the found statistically significant signals in our problem samples. 
+
+Model-based Analysis of ChIP-seq 2 (MACS2) algorithm captures the influence of genome complexity to evaluate the significance of enriched ChIP regions by modeling the read distributions based on a local Poisson distribution. Tipically, a region is considered to have a significant tag enrichment if the p-value < 10e-5. However, each peak is considered an independent test and thus, when we encounter thousands of significant peaks detected in a sample we have a multiple testing problem, so MACS2 estimates an empirical FDR for each p-value.
 
 
 Footnote: 
