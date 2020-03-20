@@ -20,11 +20,11 @@ In the case of ChIP-sequencing,  oligonucleotide adapters are then added to the 
 
 ### 2. Why do we need a control in ChIP-seq experiments?
 
-During experimental steps, some artifacts can be produced and substantially increase the number of false positives. 
+Some artifacts can arise during experimental steps and come to mistaken conclusions. 
 
-First, in terms of chromatin fragmentation, open chromatin regions are easier to shear than are closed chromatin regions and thus the former may be associated with higher background signals. 
+First, in terms of chromatin fragmentation, **open chromatin regions** is one of the reasons that can increase false positive rate. These regions easier allow shearing than closed chromatin regions and thus increase background noise. 
 
-Second, antibodies may have unrecognized cross-reactivity. 
+On the other hand, antibodies can also induce background noise because of cross-reactivity. 
 
 Third, there may be variable sequencing efficiency of DNA regions with different base compositions.
 
