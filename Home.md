@@ -41,6 +41,12 @@ The output of MACS2 is narrowPeak file with **BED 6+4 format**. The first 6 colu
 
 If the data is very large, output can be stored also in **bigBED format**. 
 
+### 4. What is a pipeline? In the case of the ENCODE ChIP-seq pipeline, which steps of the analysis of ChIP-seq data
+does it contain?
+
+
+
+
 
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
