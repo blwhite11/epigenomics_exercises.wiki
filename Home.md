@@ -1,6 +1,6 @@
 # Final exercises Epigenomics Course
 
-1. Describe the workflow of a ChIP-seq experiment (experimental part)
+### 1. Describe the workflow of a ChIP-seq experiment (experimental part)
 
 The main goal of **Chromatin Immunoprecipitation (ChIP)** experiments is to identify genomic loci associated with specific **transcription factors (TFs)** and/or **histone modifications**. It uses antibody against the proteins of interest and, in the case of ChIP-sequencing (ChIP-seq), these antibodies can target the whole genome since it is combined with next generation sequencing.  
 
@@ -18,6 +18,8 @@ In the case of ChIP-sequencing,  oligonucleotide adapters are then added to the 
   <img width="450" src="https://user-images.githubusercontent.com/59956254/77160502-b7906e00-6aa7-11ea-819c-1c45828e1620.PNG">
 </p>
 
-
+Footnote: 
+<a name="myfootnote1">1</a>: Footnote content goes here
+<sup>[1](#myfootnote1)</sup>
 
 ***
