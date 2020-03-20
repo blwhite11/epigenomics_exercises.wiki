@@ -35,7 +35,9 @@ Among the different types of controls, **nonspecific immunoglobulin G (IgG) anti
 
 In the **peak calling** stage of ChIP-seq analysis. Once we obtain a combined profile from the two strands (in the case of single-ended experiments), the peak caller algorithm scan for enriched sites in the genome by comparing the fold-enrichment of the signal (amount of reads) in the ChIP sample and the control sample. Thus, in this step we use the **input DNA** to "adjust" the found statistically significant signals in our problem samples. 
 
-Model-based Analysis of ChIP-seq 2 (MACS2) algorithm captures the influence of genome complexity to evaluate the significance of enriched ChIP regions by modeling the read distributions based on a local Poisson distribution. Tipically, a region is considered to have a significant tag enrichment if the p-value < 10e-5. However, each peak is considered an independent test and thus, when we encounter thousands of significant peaks detected in a sample we have a multiple testing problem, so MACS2 estimates an empirical FDR for each p-value.
+Model-based Analysis of ChIP-seq 2 (MACS2) algorithm captures the influence of genome complexity to evaluate the significance of enriched ChIP regions by modeling the read distributions based on a local Poisson distribution. Tipically, a region is considered to have a significant tag enrichment if the p-value < 10e-5. However, each peak is considered an independent test and thus, when we encounter a multiple testing problem, so MACS2 estimates an empirical FDR for adjusting the p-values.
+
+The output of MACS2 is a BED files containing valuable information of the detected peaks. The required fields of any BED file are those relative to the position of the peak in the genome: chromosome name, start position and end position of peak. In the case of MACS2, output BED files also include: peak identifier, integer score for display in the USCS genome browser, NA (because of the lack of strand info for ChIP-seq), fold-change at peak summit,-log10pvalue at peak summit, -log10qvalue at peak summit and relative summit position to peak start. 
 
 
 Footnote: 
