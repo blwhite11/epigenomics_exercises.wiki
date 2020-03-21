@@ -168,11 +168,49 @@ It's important in terms of efficiency because knowing the approaximate location 
 
 On the other hand, ChIP-seq experiments mostly use monoclonal antibodies nowadays, which are specific for each histone mark and unlikely to cross-react with other histone marks. However, since every histone marks has its own canonical pattern of enrichment across the gene body, knowing the approximate location could be also useful in order to detect mistaken signals in our experiments. 
 
+### 10. What type of plot are we using to visualize the correlation between two variables?
 
+We are using scatter plots.
 
+* Have a look at the plots generated during the hands-on to assess the correlation between expression and H3K4me3
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77234458-d75e8980-6bae-11ea-8c83-755ec6b820c2.PNG">
+</p>
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77234463-db8aa700-6bae-11ea-8de5-1212d1eef1a7.PNG">
+</p>
 
+- Are these results consistent between the two tissues?
+
+Yes, as we can see in the plot we obtain similar Spearman's and Pearson's correlation coefficient in both tissues. 
+
+- Would you expect this degree of correlation? Formulate an interpretation of the results.
+
+I expected a higher degree of correlation, since we have studied that this histone marks is associated with active transcription. Nevertheless, we can observe a positive trend in both scatterplots, as we expected: higher FC signal is associated with higher levels of gene expression.  
+
+However, we have to take into account that the correlation isn’t high because:
+
+- The level of expression of a gene doesn’t depend only on histone marks since there is a lot of mechanims of regulation that can alter and control gene expression, e.g. transcription factors.  
+
+- The dynamic range that we can measure for a histone marks isn’t comparable to expression. ChIP approach doesn't allow us to measure the total number of histone marks of the nucleosome, so in many cases we obtain a broader dynamic range of gene expression levels associated with the same value of histone marks.  
+
+### 11. During the hands-on session, we have checked the level of expression of genes with tissue-specific H3K4me3 marking.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77235402-96b63e80-6bb5-11ea-83e7-cb09121002a7.PNG">
+</p>
+
+* Are these results consistent with the degree of correlation we have observed in point 8?
+
+Yes, they are, since in the first boxplot, when analysing all the genes (Genes marked by H3K4me3 in both tissues) we obtain higher median values of gene expression in both tissues. This is consistent with the positive trend observed in the correlation of H3K4me3 mark with higher gene expression levels. In conclusion, we have checked that genes with no marks in their promoters are very low expressed and viceversa.
+
+* Do you observe any unexpected behavior?
+
+In stomach specific marking we don't observe such a straightforward correlation of H3K4me3 mark in promoters and higher gene expression levels than this obtained in the sigmoid colon specific marking. Moreover, when analysing not marked gene promoters we clearly observe there is no gene expression in any of the tissues. However, it seems that there is some gene expression in stomach when analysing sigmoid colon specific marking. In any case, we should perform a statistical test to adress if the median of gene expression in stomach when analysing sigmoid colon specific marking together with stomach specific marking is different from 0 (as we obtain in not marked analysis). 
+
+* How would you relate the presence of genes with tissue-specific marking with the GO terms obtained?
 
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
