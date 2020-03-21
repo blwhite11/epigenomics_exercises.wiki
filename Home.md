@@ -105,7 +105,7 @@ grep -F sigmoid_colon |\
 awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.sigmoid.ids.txt
 ```
 
-Code to see the corresponding IDs: 
+Code to see the corresponding IDs in stomach: 
 
 ```bash
 cat atac.stomach.ids.txt
@@ -116,6 +116,8 @@ Output:
 | ------------- | ------------- | ------------- | ------------- |
 | ENCFF521ITF  | stomach  | - | IP  |
 | ENCFF346CDZ  | stomach  | - | IP  |
+
+Code to see the corresponding IDs in sigmoid colon: 
 
 ```bash
 cat atac.sigmoid.ids.txt
@@ -130,9 +132,15 @@ Output:
 
 ### 9. What is an aggregation plot?
 
+An aggregation plot is a way of representing continuos ChIP-seq signal (pile-up, fold-change or p-value) over a set of genomic coordinates (provided in BED format). Thereby, these type of plots allow to inspect the results of a ChIP-seq experiment in regions of interest potentially associated with the histone mark or transcription factor we are studying. For example, we can use aggregation plots to inspect histone marks around transcription start sites (TSS). 
+
 * Which tool do we use to generate one?
 
+To aggregate the FC signal we used `aggregate` function from [bwtool](https://github.com/CRG-Barcelona/bwtool). We obtain information about the aggregated signal and their correspondant positions, so we can plot this information with `ggplots2`.
+
 * Which input data do we need?
+
+bigWig FC files and a Gencode annotation file. Moreover, we will need additional data depending on the aggregation plot we want to generate. For example, if we are interested in restricting the analysis only in the most and least expressed genes, we should supply gene expression information. 
 
 * Have a look at the aggregation plot done during the hands-on
 
@@ -141,6 +149,7 @@ Output:
      - Is this what you would expect, given the relationship between H3K4me3 and gene expression?
 
      - Why is it important to know the approximate location of a specific histone mark with respect to the gene?
+
 
 
 
