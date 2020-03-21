@@ -33,9 +33,19 @@ Among the different types of controls, **nonspecific immunoglobulin G (IgG) anti
 
 ### 3. Explain at which stage of a ChIP-seq processing analysis and how we combine the information of ChIP and control reads. Describe the output files we get if we are using the tool MACS2.
 
-In the **peak calling** stage of ChIP-seq analysis. Once we obtain a combined profile from the two strands (in the case of single-ended experiments), the peak caller algorithm scan for enriched sites in the genome by comparing the fold-enrichment of the signal (amount of reads) in the ChIP sample and the control sample. Thus, in this step we use the **input DNA** to "adjust" the found statistically significant signals in our problem samples. 
+In the **peak calling** stage of ChIP-seq analysis. The peak caller algorithm scans for enriched sites in the genome by comparing the fold-enrichment of the signal (amount of reads) in the ChIP sample and the control sample. Thus, in this step we use the **input DNA** to found statistically significant signals (high-quality peaks) in our problem samples. 
 
-Model-based Analysis of ChIP-seq 2 (MACS2) algorithm captures the influence of genome complexity to evaluate the significance of enriched ChIP regions by modeling the read distributions based on a local Poisson distribution. Tipically, a region is considered to have a significant tag enrichment if the p-value < 10e-5. However, each peak is considered an independent test and thus, we encounter a multiple testing problem which MACS2 resolves by estimating an empirical FDR for adjusting the p-values.
+Model-based Analysis of ChIP-seq 2 (MACS2) algorithm captures the influence of genome complexity to evaluate the significance of enriched ChIP regions by modeling the reads distributions based on a local Poisson distribution.
+
+First, MACS2 select 1000 high-quality peaks with ChIP reads enriched more than a thershold of fold-enrichment with respect to the input DNA (control). These regions are detected in a window of 2x*bandwith* (sonication size). Since in ChIP-seq experiments we sequence only the 5' end, we obtain two different distribution: plus/minus or Watson/Crick peaks. The defatult option of MACS2 to get the real distribution of peaks is to shift the reads of the two former peaks in the 5`-> 3' direction. Thus, all the tags are shifted d/2 towards the 3' end, where **d** is the distance between the summit peaks of the two distribution. 
+
+Finally, MACS2 apply **Poisson distribution** to select reliable peaks. Poisson distribution is useful to model **events** that happens in intervals of time/distance/area, if these events occurs with a known average rate (\lambda \)
+
+
+MACS empirically models the shift size of ChIP-Seq tags, and uses it to improve the spatial resolution of predicted binding sites. MACS also uses a dynamic Poisson distribution to effectively capture local biases in the genome.
+
+
+Tipically, a region is considered to have a significant tag enrichment if the p-value < 10e-5. However, each peak is considered an independent test and thus, we encounter a multiple testing problem which MACS2 resolves by estimating an empirical FDR for adjusting the p-values.
 
 The output of MACS2 is narrowPeak file with **BED 6+4 format**. The first 6 columns of a standard BED file with 4 additional fields. The standard fields of any BED file are those relative to the position of the peak in the genome: chromosome name, start position and end position of peak, peak identifier, score for display in the USCS genome browser and strand (NA in the ChIP-seq experiment). MACS2 output BED files also include quantitative values associated to the peak summit: fold-change, log10pvalue, -log10qvalue and relative summit position to peak start. 
 
@@ -49,9 +59,9 @@ Pipelines remove the repetitiveness of the analysis since a single command can r
 
 The [ENCODE ChIP-seq pipeline](https://www.encodeproject.org/data-standards/chip-seq/) starts **mapping** the reads contained in our input fastq files (output from the sequencing platform) to the genome index (fasta file constructed from the reference genome). 
 
-The output of this step are the alignments ([bam file](https://www.encodeproject.org/help/file-formats/#bam)) for the control and ChIP-seq samples, to which **peak calling algorithm** and **signal generation** will be applied. As a result we obtain continuos values files (fold-change over control and signal p-values) together with peaks information (BED files explained in 3.)
+The output of this step are the alignments ([bam file](https://www.encodeproject.org/help/file-formats/#bam)) for the control and ChIP-seq samples, to which **peak calling algorithm** and **signal generation** will be applied. As a result we obtain continuos values in bigWig files (fold-change over control and signal p-values) together with peaks information (BED files explained in 3.)
 
-At this stage, different appoaches can be applied depending on the type of ChIP-seq experiment (replicated and unreplicated) and the targeted protein we are interested in (histone or transcription factors). However, all the approaches share the same goal: obtain consistent enriched peaks. 
+At this stage, different appoaches can be applied depending on the type of ChIP-seq experiment (replicated and unreplicated) and the targeted protein we are interested in (histone or transcription factors). However, all the approaches share the same goal: to obtain consistent enriched peaks. 
 
 ### 5. For the same EN-TEx donor that we have used in the hands-on session in class, use theExperiment Search Toolbar from the ENCODE portal to find all released experiments testing chromatin accessibility in stomach and sigmoid_colon (assembly GRCh38).
 
