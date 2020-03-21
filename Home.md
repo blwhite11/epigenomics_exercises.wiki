@@ -53,6 +53,20 @@ The output of this step are the alignments ([bam file](https://www.encodeproject
 
 At this stage, different appoaches can be applied depending on the type of ChIP-seq experiment (replicated and unreplicated) and the targeted protein we are interested in (histone or transcription factors). However, all the approaches share the same goal: obtain consistent enriched peaks. 
 
+### 7. For the same EN-TEx donor that we have used in the hands-on session in class, use theExperiment Search Toolbar from the ENCODE portal to find all released experiments testing chromatin accessibility in stomach and sigmoid_colon (assembly GRCh38).
+● Paste here the filters you have applied: 
+    - EN-TEx donor: ENCDO451RUA
+    - Assay type: DNA accessibility
+    - Status: released
+    - Genome assembly: GRCh38
+    - Biosample term name: stomach AND sigmoid colon
+● How many experiments are there?
+There are [four experiments](https://www.encodeproject.org/search/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&limit=all&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach), two DNase-seq experiments and two ATAC-seq.
+● Paste here the link to download the corresponding metadata file.
+Here is the link: https://www.encodeproject.org/metadata/?type=Experiment&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach
+
+
+
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
 <sup>[1](#myfootnote1)</sup>
