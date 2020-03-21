@@ -39,11 +39,7 @@ Model-based Analysis of ChIP-seq 2 (MACS2) algorithm captures the influence of g
 
 First, MACS2 select 1000 high-quality peaks with ChIP reads enriched more than a thershold of fold-enrichment with respect to the input DNA (control). These regions are detected in a window of 2x*bandwith* (sonication size). Since in ChIP-seq experiments we sequence only the 5' end, we obtain two different distribution: plus/minus or Watson/Crick peaks. The defatult option of MACS2 to get the real distribution of peaks is to shift the reads of the two former peaks in the 5`-> 3' direction. Thus, all the tags are shifted d/2 towards the 3' end, where **d** is the distance between the summit peaks of the two distribution. 
 
-Finally, MACS2 apply **Poisson distribution** to select reliable peaks. Poisson distribution is useful to model **events** that happens in intervals of time/distance/area, if these events occurs with a known average rate, $\lambda ,
-
-
-MACS empirically models the shift size of ChIP-Seq tags, and uses it to improve the spatial resolution of predicted binding sites. MACS also uses a dynamic Poisson distribution to effectively capture local biases in the genome.
-
+Finally, MACS2 apply **Poisson distribution** to select reliable peaks. Poisson distribution is useful to model **events** that happens in intervals of time/distance/area, if these events occurs with a known average rate, lambda. This rate would be equal to the average of reads across the genome if the reads would scatter randomly in the genome. However, there are regions that have higher mean read count than others so MACS2 assummes lambda changes across the genome (dynamic Poisson distribution) to effectively capture local biases in the genome.
 
 Tipically, a region is considered to have a significant tag enrichment if the p-value < 10e-5. However, each peak is considered an independent test and thus, we encounter a multiple testing problem which MACS2 resolves by estimating an empirical FDR for adjusting the p-values.
 
