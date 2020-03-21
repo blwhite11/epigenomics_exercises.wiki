@@ -45,10 +45,13 @@ If the data is very large, output can be stored also in **bigBED format**.
 
 Pipelines are a set of data processing elements connected in series, designed to streamline multiple complex analysis steps by linking the individual components into a single robust, efficient and reproducible workflow. 
 
-Pipelines remove the repetitiveness of the analysis since a single command can run a multiple-step pipeline on thousand of samples, tipically required for the analysis of next-generation sequencing experiments. Thus, pipeline frameworks are useful tools in terms of job running efficiency, reproducibility and avoidance of human error usually associated with manual analysis. 
+Pipelines remove the repetitiveness of the analysis since a single command can run a multiple-step pipeline on thousand of samples, tipically required for the analysis of next-generation sequencing experiments. Thus, pipeline frameworks are useful tools in terms of job running efficiency, reproducibility and avoidance of human error usually associated with manual analysis. (REFERENCIA: CONSTRUCTING COMPUTATIONAL PIPELINES) 
 
+The [ENCODE ChIP-seq pipeline](https://www.encodeproject.org/data-standards/chip-seq/) starts **mapping** the reads contained in our input fastq files (output from the sequencing platform) to the genome index (fasta file constructed from the reference genome). 
 
+The output of this step are the alignments ([bam file](https://www.encodeproject.org/help/file-formats/#bam)) for the control and ChIP-seq samples, to which **peak calling algorithm** and **signal generation** will be applied. As a result we obtain continuos values files (fold-change over control and signal p-values) together with peaks information (BED files explained in 3.)
 
+At this stage, different appoaches can be applied depending on the type of ChIP-seq experiment (replicated and unreplicated) and the targeted protein we are interested in (histone or transcription factors). However, all the approaches share the same goal: obtain consistent enriched peaks. 
 
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
