@@ -85,7 +85,7 @@ Here is the link: https://www.encodeproject.org/metadata/?type=Experiment&status
 
 Code to download the metadata:
 
-```
+```bash
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach"
 ```
 
