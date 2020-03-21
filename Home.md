@@ -103,6 +103,13 @@ Code to see the corresponding IDs:
 
 `cat atac.sigmoid.ids.txt`
 
+Output: 
+file_id	            tissue     target  sample
+ENCFF332SCG      sigmoid_colon		IP
+ENCFF591BAY	 sigmoid_colon		IP
+
+
+
 
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
