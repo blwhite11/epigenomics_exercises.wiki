@@ -43,7 +43,9 @@ If the data is very large, output can be stored also in **bigBED format**.
 
 ### 4. What is a pipeline? In the case of the ENCODE ChIP-seq pipeline, which steps of the analysis of ChIP-seq data does it contain?
 
+Pipelines are a set of data processing elements connected in series, designed to streamline multiple complex analysis steps by linking the individual components into a single robust, efficient and reproducible workflow. 
 
+Pipelines remove the repetitiveness of the analysis since a single command can run a multiple-step pipeline on thousand of samples, tipically required for the analysis of next-generation sequencing experiments. Thus, pipeline frameworks are useful tools in terms of job running efficiency, reproducibility and avoidance of human error usually associated with manual analysis. 
 
 
 
