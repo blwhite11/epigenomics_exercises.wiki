@@ -143,7 +143,8 @@ To aggregate the FC signal we used `aggregate` function from [bwtool](https://gi
 bigWig FC files and a Gencode annotation file. Moreover, we will need additional data depending on the aggregation plot we want to generate. For example, if we are interested in restricting the analysis only in the most and least expressed genes, we should supply gene expression information. 
 
 * Have a look at the aggregation plot done during the hands-on
-[aggregation.plot.stomach.pdf](https://github.com/blwhite11/epigenomics_exercises/files/4363623/aggregation.plot.stomach.pdf)
+
+![](https://github.com/blwhite11/epigenomics_exercises/files/4363623/aggregation.plot.stomach.pdf)
      - Are the plots consistent between the two tissues?
 
      - Is this what you would expect, given the relationship between H3K4me3 and gene expression?
