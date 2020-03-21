@@ -136,14 +136,14 @@ An aggregation plot is a way of representing continuos ChIP-seq signal (pile-up,
 
 * Which tool do we use to generate one?
 
-To aggregate the FC signal we used `aggregate` function from [bwtool](https://github.com/CRG-Barcelona/bwtool). We obtain information about the aggregated signal and their correspondant positions, so we can plot this information with `ggplots2`.
+To aggregate the FC signal we used `aggregate` function from [bwtool](https://github.com/CRG-Barcelona/bwtool). As a result, we obtain information about the aggregated signal and their correspondant positions in the genome, so we can plot this information with `ggplots2`.
 
 * Which input data do we need?
 
 bigWig FC files and a Gencode annotation file. Moreover, we will need additional data depending on the aggregation plot we want to generate. For example, if we are interested in restricting the analysis only in the most and least expressed genes, we should supply gene expression information. 
 
 * Have a look at the aggregation plot done during the hands-on
-
+[aggregation.plot.stomach.pdf](https://github.com/blwhite11/epigenomics_exercises/files/4363623/aggregation.plot.stomach.pdf)
      - Are the plots consistent between the two tissues?
 
      - Is this what you would expect, given the relationship between H3K4me3 and gene expression?
