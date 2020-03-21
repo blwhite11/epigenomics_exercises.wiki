@@ -144,7 +144,14 @@ bigWig FC files and a Gencode annotation file. Moreover, we will need additional
 
 * Have a look at the aggregation plot done during the hands-on
 
-![](https://github.com/blwhite11/epigenomics_exercises/files/4363623/aggregation.plot.stomach.pdf)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77233529-57352580-6ba8-11ea-8548-8d30bcac3869.PNG">
+</p>
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77233538-65834180-6ba8-11ea-96bf-f868f1481b87.PNG">
+</p>
+
      - Are the plots consistent between the two tissues?
 
      - Is this what you would expect, given the relationship between H3K4me3 and gene expression?
