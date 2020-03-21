@@ -77,7 +77,7 @@ There are [four experiments](https://www.encodeproject.org/search/?type=Experime
 
 Here is the link: https://www.encodeproject.org/metadata/?type=Experiment&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach
 
-### 6. Download the metadata retrieved in point 5. Parse it to get:
+### 8. Download the metadata retrieved in point 5. Parse it to get:
 
 - File ID of bigWig file for fold-change over control in sigmoid_colon ATAC-seq experiment
 - File ID of bigWig file for fold-change over control in stomach ATAC-seq experiment
@@ -127,6 +127,21 @@ Output:
 | ------------- | ------------- | ------------- | ------------- |
 | ENCFF332SCG  | sigmoid_colon  | - | IP  |
 | ENCFF591BAY  | sigmoid_colon  | - | IP  |
+
+### 9. What is an aggregation plot?
+● Which tool do we use to generate one?
+● Which input data do we need?
+● Have a look at the aggregation plot done during the hands-on
+
+     - Are the plots consistent between the two tissues?
+
+     - Is this what you would expect, given the relationship between H3K4me3 and gene expression?
+
+     - Why is it important to know the approximate location of a specific histone mark with respect to the gene?
+
+
+
+
 
 
 
