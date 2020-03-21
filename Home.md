@@ -85,13 +85,21 @@ Here is the link: https://www.encodeproject.org/metadata/?type=Experiment&status
 
 Code to download the metadata:
 
-`../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach"`
+```
+
+../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach"
+
+```
 
 Code to get *bigWig* file in stomach ATAC-seq experiment: 
 
-`grep -F ATAC-seq metadata.tsv |\
+```
+
+grep -F ATAC-seq metadata.tsv |\
 grep -F stomach |\
-awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.stomach.ids.txt`
+awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.stomach.ids.txt
+
+```
 
 Code to get *bigWig* file in sigmoid colon ATAC-seq experiment:
 
@@ -104,14 +112,21 @@ awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{prin
 
 Code to see the corresponding IDs: 
 
-`cat atac.stomach.ids.txt`
+```
+
+cat atac.stomach.ids.txt
+
+```
 
 file_id	tissue	target	sample
 ENCFF521ITF	stomach		IP
 ENCFF346CDZ	stomach		IP
 
+```
 
-`cat atac.sigmoid.ids.txt`
+cat atac.sigmoid.ids.txt
+
+```
 
 Output: 
 file_id	            tissue     target  sample
