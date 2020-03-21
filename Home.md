@@ -95,11 +95,21 @@ awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{prin
 
 Code to get *bigWig* file in sigmoid colon ATAC-seq experiment:
 
-`grep -F ATAC-seq metadata.tsv |\
+```
+grep -F ATAC-seq metadata.tsv |\
 grep -F sigmoid_colon |\
-awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.sigmoid.ids.txt`
+awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.sigmoid.ids.txt
+
+```
 
 Code to see the corresponding IDs: 
+
+`cat atac.stomach.ids.txt`
+
+file_id	tissue	target	sample
+ENCFF521ITF	stomach		IP
+ENCFF346CDZ	stomach		IP
+
 
 `cat atac.sigmoid.ids.txt`
 
@@ -108,9 +118,7 @@ file_id	            tissue     target  sample
 ENCFF332SCG      sigmoid_colon		IP
 ENCFF591BAY	 sigmoid_colon		IP
 
-file_id	tissue	target	sample
-ENCFF521ITF	stomach		IP
-ENCFF346CDZ	stomach		IP
+
 
 
 
