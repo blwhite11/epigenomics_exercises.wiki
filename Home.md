@@ -1,6 +1,6 @@
 # Final exercises Epigenomics Course
 
-### 1. Describe the workflow of a ChIP-seq experiment (experimental part)
+### 3. Describe the workflow of a ChIP-seq experiment (experimental part)
 
 The main goal of **Chromatin Immunoprecipitation (ChIP)** experiments is to identify genomic loci associated with specific **transcription factors (TFs)** and/or **histone modifications**. It uses antibody against the proteins of interest and, in the case of ChIP-sequencing (ChIP-seq), these antibodies can target the whole genome since it is combined with next generation sequencing.  
 
@@ -19,7 +19,7 @@ In the case of ChIP-sequencing,  oligonucleotide adapters are then added to the 
 </p>
 (REFERENCIA) 
 
-### 2. Why do we need a control in ChIP-seq experiments?
+### 4. Why do we need a control in ChIP-seq experiments?
 
 Some artifacts can arise during experimental steps and come to mistaken conclusions. 
 
@@ -31,7 +31,7 @@ Some artifacts can arise during experimental steps and come to mistaken conclusi
 
 Among the different types of controls, **nonspecific immunoglobulin G (IgG) antibodies** and **input chromatin** have been the most used ones. Additional controls for antibody specificity include targeted deletion or knockdown of the factor of interest by RNA-mediated interference. Many mice are available with knockout of transcription factors that have important regulatory functions in the immune system (such as GATA-3, STAT4, STAT5, STAT6 and so on); these would serve as ideal controls for testing antibody specificity. (REFERENCIA)
 
-### 3. Explain at which stage of a ChIP-seq processing analysis and how we combine the information of ChIP and control reads. Describe the output files we get if we are using the tool MACS2.
+### 5. Explain at which stage of a ChIP-seq processing analysis and how we combine the information of ChIP and control reads. Describe the output files we get if we are using the tool MACS2.
 
 In the **peak calling** stage of ChIP-seq analysis. The peak caller algorithm scans for enriched sites in the genome by comparing the fold-enrichment of the signal (amount of reads) in the ChIP sample and the control sample. Thus, in this step we use the **input DNA** to found statistically significant signals (high-quality peaks) in our problem samples. 
 
@@ -47,7 +47,7 @@ The output of MACS2 is narrowPeak file with **BED 6+4 format**. The first 6 colu
 
 If the data is very large, output can be stored also in **bigBED format**. 
 
-### 4. What is a pipeline? In the case of the ENCODE ChIP-seq pipeline, which steps of the analysis of ChIP-seq data does it contain?
+### 6. What is a pipeline? In the case of the ENCODE ChIP-seq pipeline, which steps of the analysis of ChIP-seq data does it contain?
 
 Pipelines are a set of data processing elements connected in series, designed to streamline multiple complex analysis steps by linking the individual components into a single robust, efficient and reproducible workflow. 
 
@@ -59,7 +59,7 @@ The output of this step are the alignments ([bam file](https://www.encodeproject
 
 At this stage, different appoaches can be applied depending on the type of ChIP-seq experiment (replicated and unreplicated) and the targeted protein we are interested in (histone or transcription factors). However, all the approaches share the same goal: to obtain consistent enriched peaks. 
 
-### 5. For the same EN-TEx donor that we have used in the hands-on session in class, use theExperiment Search Toolbar from the ENCODE portal to find all released experiments testing chromatin accessibility in stomach and sigmoid_colon (assembly GRCh38).
+### 7. For the same EN-TEx donor that we have used in the hands-on session in class, use theExperiment Search Toolbar from the ENCODE portal to find all released experiments testing chromatin accessibility in stomach and sigmoid_colon (assembly GRCh38).
 
 ● Paste here the filters you have applied: 
 
@@ -78,10 +78,28 @@ There are [four experiments](https://www.encodeproject.org/search/?type=Experime
 Here is the link: https://www.encodeproject.org/metadata/?type=Experiment&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach
 
 ### 6. Download the metadata retrieved in point 5. Parse it to get:
-● File ID of bigWig file for fold-change over control in sigmoid_colon ATAC-seq
-experiment
-● File ID of bigWig file for fold-change over control in stomach ATAC-seq experiment
-● Paste the code used and the corresponding IDs.
+
+- File ID of bigWig file for fold-change over control in sigmoid_colon ATAC-seq experiment
+- File ID of bigWig file for fold-change over control in stomach ATAC-seq experiment
+- Paste the code used and the corresponding IDs.
+
+Code to download the metadata:
+`../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assembly=GRCh38&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach"
+`
+
+Code to get *bigWig* file in stomach ATAC-seq experiment: 
+`grep -F ATAC-seq metadata.tsv |\
+grep -F stomach |\
+awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.stomach.ids.txt
+
+Code to get *bigWig* file in sigmoid colon ATAC-seq experiment:
+grep -F ATAC-seq metadata.tsv |\
+grep -F sigmoid_colon |\
+awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.sigmoid.ids.txt
+`
+Code to see the corresponding IDs: 
+`cat atac.sigmoid.ids.txt`
+
 
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
