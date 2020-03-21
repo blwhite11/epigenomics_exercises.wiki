@@ -91,7 +91,7 @@ Code to download the metadata:
 
 Code to get *bigWig* file in stomach ATAC-seq experiment: 
 
-```
+```bash
 grep -F ATAC-seq metadata.tsv |\
 grep -F stomach |\
 awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.stomach.ids.txt
@@ -99,7 +99,7 @@ awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{prin
 
 Code to get *bigWig* file in sigmoid colon ATAC-seq experiment:
 
-```
+```bash
 grep -F ATAC-seq metadata.tsv |\
 grep -F sigmoid_colon |\
 awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{print $1, $7, $19, "IP"}' > atac.sigmoid.ids.txt
@@ -107,7 +107,7 @@ awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget\tsample"}$2=="fastq"{prin
 
 Code to see the corresponding IDs: 
 
-```
+```bash
 cat atac.stomach.ids.txt
 ```
 Output: 
@@ -117,7 +117,7 @@ Output:
 | ENCFF521ITF  | stomach  | - | IP  |
 | ENCFF346CDZ  | stomach  | - | IP  |
 
-```
+```bash
 cat atac.sigmoid.ids.txt
 ```
 
