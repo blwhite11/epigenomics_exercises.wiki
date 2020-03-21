@@ -129,9 +129,12 @@ Output:
 | ENCFF591BAY  | sigmoid_colon  | - | IP  |
 
 ### 9. What is an aggregation plot?
-● Which tool do we use to generate one?
-● Which input data do we need?
-● Have a look at the aggregation plot done during the hands-on
+
+* Which tool do we use to generate one?
+
+* Which input data do we need?
+
+* Have a look at the aggregation plot done during the hands-on
 
      - Are the plots consistent between the two tissues?
 
