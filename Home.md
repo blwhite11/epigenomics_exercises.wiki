@@ -144,6 +144,8 @@ bigWig FC files and a Gencode annotation file. Moreover, we will need additional
 
 * Have a look at the aggregation plot done during the hands-on
 
+During the hands-on, we computed the aggregated FC signal of **H3K4me3** over a region +- 2 Kb from the first annotated TSS of each gene. We obtained the following plots: 
+
 <p align="center">
   <img src="https://user-images.githubusercontent.com/59956254/77233529-57352580-6ba8-11ea-8548-8d30bcac3869.PNG">
 </p>
@@ -152,12 +154,19 @@ bigWig FC files and a Gencode annotation file. Moreover, we will need additional
   <img src="https://user-images.githubusercontent.com/59956254/77233538-65834180-6ba8-11ea-96bf-f868f1481b87.PNG">
 </p>
 
-     - Are the plots consistent between the two tissues?
+- Are the plots consistent between the two tissues?
 
-     - Is this what you would expect, given the relationship between H3K4me3 and gene expression?
+ Yes, they are consistent since they both share an enrichment in H3K4me3 around the TSS (narrow peak) in the most expressed genes, i.e. activated genes, whereas the peak is lower and broarder in the least expressed genes of both tissues.
 
-     - Why is it important to know the approximate location of a specific histone mark with respect to the gene?
+- Is this what you would expect, given the relationship between H3K4me3 and gene expression?
 
+Yes, since H3K4me3 is reported to be associated with *active transcription* and we find this mark is enriched around the TSS of the most expressed genes in both tissues. 
+
+- Why is it important to know the approximate location of a specific histone mark with respect to the gene?
+
+It's important in terms of efficiency because knowing the approaximate location of the histone mark we can restrict the signal research to these locations. 
+
+On the other hand, ChIP-seq experiments mostly use monoclonal antibodies nowadays, which are specific for each histone mark and unlikely to cross-react with other histone marks. However, since every histone marks has its own canonical pattern of enrichment across the gene body, knowing the approximate location could be also useful in order to detect mistaken signals in our experiments. 
 
 
 
