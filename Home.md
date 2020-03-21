@@ -117,21 +117,16 @@ Output:
 | ENCFF521ITF  | stomach  | - | IP  |
 | ENCFF346CDZ  | stomach  | - | IP  |
 
-
-
-
 ```
 cat atac.sigmoid.ids.txt
 ```
 
 Output:
- 
-file_id	            tissue     target  sample
-ENCFF332SCG      sigmoid_colon		IP
-ENCFF591BAY	 sigmoid_colon		IP
 
-
-
+| file_id | tissue | target | sample |
+| ------------- | ------------- | ------------- | ------------- |
+| ENCFF332SCG  | sigmoid_colon  | - | IP  |
+| ENCFF591BAY  | sigmoid_colon  | - | IP  |
 
 
 
