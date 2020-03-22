@@ -227,7 +227,27 @@ Finally, although GO enrichment terms related to neural growth could amaze us in
   <img src="https://user-images.githubusercontent.com/59956254/77247316-31ebfa00-6c30-11ea-9467-5695d16ab51e.PNG">
 </p>
 
-In stomach, GO terms are mostly related to innate and adaptative immune system. In this case, stomach immune system have been widely studied in [*Helicobacter pylori* infection](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3925852/), the most common bacterial infection worldwide since it can persist in the gastric mucosa leading to inflammatory processses.  
+[Click](http://metascape.org/gp/Content/CyJS/index.html?session_id=tui0lxzj0&Network=GONetwork&Style=ColorByCluster#/) to explore GO network in stomach. 
 
+In stomach, GO terms are mostly related to innate and adaptative immune system. In this case, stomach immune system have been widely studied in [*Helicobacter pylori* infection](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3925852/), the most common bacterial infection worldwide since it can persist in the gastric mucosa leading to inflammatory processes.  
+
+### 12. Have a look at the Venn diagram generated in the last task.
+
+<p align="center>
+  <img src="https://user-images.githubusercontent.com/59956254/77248256-52b84d80-6c38-11ea-88b1-00d8da29348f.png">
+</p>
+
+* Comment on the number of peaks shared: is there more sharing between peaks of different type in the same tissue (e.g. H3K4me3 & POLR2A of stomach), or between peaks of the same type in different tissues (e.g. H3K4me3 of stomach and sigmoid
+colon)?
+
+There is more sharing between peaks of the same type in different tissues. For instance, stomach and sigmoid colon H3K4me3 share 5359 peaks, whereas stomach H3K4me3 and stomach POLR2A only share 36 peaks. However, when we look at POLR2A peaks instersect, stomach and sigmoid colon only share 4 peaks but they share more peaks with H3K4me3. 
+
+As a conclussion we could say that when we find the POLR2A signal is likely to encounter also the mark from H3K4me3. Conversely, finding the H3K4me3 doesn't imply to correlate with a POLR2A signal. 
+
+### 13. (Extra question) Compute the percentage of genes with peaks of H3K4me3 and H3K27ac in the same donor and tissues we have used during the hands-on
+
+* Provide the code
+
+* Provide the Venn Diagram of the intersection
 
 ***
