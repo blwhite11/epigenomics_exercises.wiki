@@ -1,10 +1,10 @@
 # Epigenomics Course: Final exercises 
 
-### 1. Complete the Git exercise 1 (see hands-on).
+### 1. Complete the Git exercise 1.
 
 Link to the [Github repository](https://github.com/blwhite11/git_HandsOn)
 
-### 2. Complete the Docker exercise 1 (see hands-on). Make a Git repository containing the Dockerfile that you used to build your image and push it to GitHub. Add the URL that points to your image in DockerHub in the ‘description’ of the Dockerfile.
+### 2. Complete the Docker exercise 1. Make a Git repository containing the Dockerfile that you used to build your image and push it to GitHub. Add the URL that points to your image in DockerHub in the ‘description’ of the Dockerfile.
 
 Link to the [GitHub repository](https://hub.docker.com/repository/docker/blwhite11/docker_handson)
 
@@ -363,4 +363,11 @@ Rscript ../bin/VennDiagram.4groups.R --setA downstream.analyses/peaks.analysis/g
 
 ![vennH3k4me3 h3k27ac](https://user-images.githubusercontent.com/59956254/77250346-b5fdac00-6c47-11ea-9f68-ca6aab4bdb89.png)
 
+### References
+
+[Halling-Brown M., Shepherd A.J. (2008) Constructing Computational Pipelines. In: Keith J.M. (eds) Bioinformatics. Methods in Molecular Biology™, vol 453. Humana Press](https://www.ncbi.nlm.nih.gov/pubmed/18712319)
+
+Kidder, B. L., Hu, G., & Zhao, K. (2011). ChIP-Seq: Technical considerations for obtaining high-quality data. Nature Immunology, 12(10), 918–922. https://doi.org/10.1038/ni.2117
+
+Mardis, E. R. (2007). ChIP-seq : welcome to the new frontier Prion biology : the quest for the test. Nature Methods, 4(8), 613–614. Retrieved from http://www.ncbi.nlm.nih.gov/pubmed/17664943
 ***
