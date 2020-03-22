@@ -246,8 +246,111 @@ As a conclussion we could say that when we find the POLR2A signal is likely to e
 
 ### 13. (Extra question) Compute the percentage of genes with peaks of H3K4me3 and H3K27ac in the same donor and tissues we have used during the hands-on
 
-* Provide the code
+* Provide the code:
 
+1. Download peak calling and FC signal files 
+
+```
+grep -F H3K27ac metadata.tsv |\
+awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget" } $2=="bigBed_narrowPeak" && $3=="stable_peaks" && $44!="hg19" {print $1, $7, $19}' > bigBed.H3K27ac.peaks.ids.txt
+```
+```
+cut -f1 bigBed.H3K27ac.peaks.ids.txt |\
+tail -n+2 |\
+while read filename; do
+  wget -P bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
+done
+```
+
+```
+grep -F H3K27ac metadata.tsv |\
+awk 'BEGIN{FS=OFS="\t"; print "file_id\ttissue\ttarget" } $2=="bigWig" && $3=="fold_change_over_control" && $44!="hg19" {print $1, $7, $19}' > bigWig.H3K27ac.FC.ids.txt
+```
+```
+cut -f1 bigWig.H3K27ac.FC.ids.txt |\
+tail -n+2 |\
+while read filename; do
+  wget -P bigWig.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigWig"
+done
+```
+
+- Check the integrity of the downloaded files 
+
+```
+for file_type in bigBed bigWig; do
+
+  # retrieve original MD5 hash from the metadata
+  ../bin/selectRows.sh <(cut -f1 "$file_type".*.ids.txt) metadata.tsv | cut -f1,41 > "$file_type".files/md5sum.txt
+
+  # compute MD5 hash on the downloaded files 
+  cat "$file_type".files/md5sum.txt |\
+  while read filename original_md5sum; do 
+    md5sum "$file_type".files/"$filename"."$file_type" |\
+    awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
+  done > tmp 
+  mv tmp "$file_type".files/md5sum.txt
+
+  # make sure there are no files for which original and computed MD5 hashes differ
+  awk '$2!=$3' "$file_type".files/md5sum.txt
+
+done
+```
+
+2. Convert bigBed files of H3K27acpeaks to BED files with the bigBedToBed command:
+
+- Genes with peaks of H3J27ac in each tissue 
+
+```
+tail -n+2 bigBed.H3K27ac.peaks.ids.txt |\
+cut -f1 |\
+while read filename; do
+  bigBedToBed bigBed.files/"$filename".bigBed bed.files/"$filename".bed
+done
+```
+
+```
+cut -f-2 bigBed.H3K27ac.peaks.ids.txt |\
+tail -n+2 |\
+while read filename tissue; do 
+  bedtools intersect -a bed.files/gencode.v24.protein.coding.non.redundant.TSS.bed -b bed.files/"$filename".bed -u |\
+  cut -f7 |\
+  sort -u > downstream.analyses/peaks.analysis/genes.with.peaks."$tissue".H3K27ac.txt
+done
+```
+
+- Genes marked by H3K27ac in both tissues:
+
+```
+../bin/selectRows.sh downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt |\
+cut -d "." -f1 > downstream.analyses/peaks.analysis/genes.marked.both.tissues.H3K27ac.txt
+```
+
+- Genes with tissue-specific marking:
+
+Sigmoid colon-specific marking: 
+
+```
+../bin/discardRows.sh downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt |\
+cut -d "." -f1 > downstream.analyses/peaks.analysis/genes.with.sigmoid_colon.specific.peaks.H3K27ac.txt
+```
+
+```
+../bin/discardRows.sh downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt |\
+cut -d "." -f1 > downstream.analyses/peaks.analysis/genes.with.stomach.specific.peaks.H3K27ac.txt
+```
+
+- Genes not marked in any of the two tissues:
+
+```
+../bin/discardRows.sh <(cat downstream.analyses/peaks.analysis/genes.marked.both.tissues.H3K27ac.txt downstream.analyses/peaks.analysis/genes.with.stomach.specific.peaks.H3K27ac.txt downstream.analyses/peaks.analysis/genes.with.sigmoid_colon.specific.peaks.H3K27ac.txt) <(cut -f7 bed.files/gencode.v24.protein.coding.gene.body.bed |\
+cut -d "." -f1) > downstream.analyses/peaks.analysis/genes.not.marked.H3K27ac.txt
+```
+
+3. Compute Venn Diagram
+
+```
+Rscript ../bin/VennDiagram.4groups.R --setA downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K4me3.txt --setB downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt --setC downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K4me3.txt --setD downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt --output downstream.analyses/peaks.analysis/Venn.Diagram.H3K4me3.H3K27ac.pdf
+```
 * Provide the Venn Diagram of the intersection
 
 ***
