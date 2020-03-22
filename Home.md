@@ -25,7 +25,7 @@ In the case of ChIP-sequencing,  oligonucleotide adapters are then added to the 
 <p align="center">
   <img width="450" src="https://user-images.githubusercontent.com/59956254/77160502-b7906e00-6aa7-11ea-819c-1c45828e1620.PNG">
 </p>
-(REFERENCIA) 
+
 
 ### 4. Why do we need a control in ChIP-seq experiments?
 
@@ -37,7 +37,7 @@ Some artifacts can arise during experimental steps and come to mistaken conclusi
 
 * Third, there may be variable sequencing efficiency of DNA regions with different base compositions.
 
-Among the different types of controls, **nonspecific immunoglobulin G (IgG) antibodies** and **input chromatin** have been the most used ones. Additional controls for antibody specificity include targeted deletion or knockdown of the factor of interest by RNA-mediated interference. Many mice are available with knockout of transcription factors that have important regulatory functions in the immune system (such as GATA-3, STAT4, STAT5, STAT6 and so on); these would serve as ideal controls for testing antibody specificity. (REFERENCIA)
+Among the different types of controls, **nonspecific immunoglobulin G (IgG) antibodies** and **input chromatin** have been the most used ones. Additional controls for antibody specificity include targeted deletion or knockdown of the factor of interest by RNA-mediated interference. Many mice are available with knockout of transcription factors that have important regulatory functions in the immune system (such as GATA-3, STAT4, STAT5, STAT6 and so on); these would serve as ideal controls for testing antibody specificity. 
 
 ### 5. Explain at which stage of a ChIP-seq processing analysis and how we combine the information of ChIP and control reads. Describe the output files we get if we are using the tool MACS2.
 
@@ -59,7 +59,7 @@ If the data is very large, output can be stored also in **bigBED format**.
 
 Pipelines are a set of data processing elements connected in series, designed to streamline multiple complex analysis steps by linking the individual components into a single robust, efficient and reproducible workflow. 
 
-Pipelines remove the repetitiveness of the analysis since a single command can run a multiple-step pipeline on thousand of samples, tipically required for the analysis of next-generation sequencing experiments. Thus, pipeline frameworks are useful tools in terms of job running efficiency, reproducibility and avoidance of human error usually associated with manual analysis. (REFERENCIA: CONSTRUCTING COMPUTATIONAL PIPELINES) 
+Pipelines remove the repetitiveness of the analysis since a single command can run a multiple-step pipeline on thousand of samples, tipically required for the analysis of next-generation sequencing experiments. Thus, pipeline frameworks are useful tools in terms of job running efficiency, reproducibility and avoidance of human error usually associated with manual analysis. 
 
 The [ENCODE ChIP-seq pipeline](https://www.encodeproject.org/data-standards/chip-seq/) starts **mapping** the reads contained in our input fastq files (output from the sequencing platform) to the genome index (fasta file constructed from the reference genome). 
 
