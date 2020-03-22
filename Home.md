@@ -2,7 +2,11 @@
 
 ### 1. Complete the Git exercise 1 (see hands-on).
 
+Link to the [Github repository](https://github.com/blwhite11/git_HandsOn)
+
 ### 2. Complete the Docker exercise 1 (see hands-on). Make a Git repository containing the Dockerfile that you used to build your image and push it to GitHub. Add the URL that points to your image in DockerHub in the ‘description’ of the Dockerfile.
+
+Link to the [GitHub repository](https://hub.docker.com/repository/docker/blwhite11/docker_handson)
 
 ### 3. Describe the workflow of a ChIP-seq experiment (experimental part)
 
