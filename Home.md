@@ -1,4 +1,8 @@
-# Final exercises Epigenomics Course
+# Epigenomics Course: Final exercises 
+
+### 1. Complete the Git exercise 1 (see hands-on).
+
+### 2. Complete the Docker exercise 1 (see hands-on). Make a Git repository containing the Dockerfile that you used to build your image and push it to GitHub. Add the URL that points to your image in DockerHub in the ‘description’ of the Dockerfile.
 
 ### 3. Describe the workflow of a ChIP-seq experiment (experimental part)
 
