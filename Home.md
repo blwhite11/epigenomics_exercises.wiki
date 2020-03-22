@@ -212,6 +212,18 @@ In stomach specific marking we don't observe such a straightforward correlation 
 
 * How would you relate the presence of genes with tissue-specific marking with the GO terms obtained?
 
+**Gene Enrichment sigmoid colon:**
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77247313-31536380-6c30-11ea-9539-542923f69226.PNG">
+</p>
+
+**Gene Enrichment stomach:**
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/59956254/77247316-31ebfa00-6c30-11ea-9467-5695d16ab51e.PNG">
+</p>
+
+
+
 Footnote: 
 <a name="myfootnote1">1</a>: Footnote content goes here
 <sup>[1](#myfootnote1)</sup>
