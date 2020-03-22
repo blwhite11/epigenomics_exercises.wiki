@@ -227,10 +227,7 @@ Finally, although GO enrichment terms related to neural growth could amaze us in
   <img src="https://user-images.githubusercontent.com/59956254/77247316-31ebfa00-6c30-11ea-9467-5695d16ab51e.PNG">
 </p>
 
+In stomach, GO terms are mostly related to innate and adaptative immune system. In this case, stomach immune system have been widely studied in [*Helicobacter pylori* infection](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3925852/), the most common bacterial infection worldwide since it can persist in the gastric mucosa leading to inflammatory processses.  
 
-
-Footnote: 
-<a name="myfootnote1">1</a>: Footnote content goes here
-<sup>[1](#myfootnote1)</sup>
 
 ***
