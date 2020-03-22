@@ -217,6 +217,11 @@ In stomach specific marking we don't observe such a straightforward correlation 
   <img src="https://user-images.githubusercontent.com/59956254/77247313-31536380-6c30-11ea-9539-542923f69226.PNG">
 </p>
 
+For sigmoid colon we have only found six enrichment terms, three out of them related to neural growth and function. The first and most significant term is related to cell adhesion but, interestingly, homophilic interaction of family of cell adhesion molecules (L1) also plays pivotal role in regulating neurite outgrowth and [neural cell networking in vivo.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3406286/#B54)
+On the other hand, L1 molecules are also enriched in some types of [colon cancers](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2171754/).
+Finally, although GO enrichment terms related to neural growth could amaze us in the first instance, we have to take into account that **enteric nervous system** is considered as a [second brain](https://www.tandfonline.com/doi/abs/10.3810/hp.1999.07.153?journalCode=ihop20) in our bodies, due to the high density of neurons that govern the gastrointestinal tract. 
+
+
 **Gene Enrichment stomach:**
 <p>
   <img src="https://user-images.githubusercontent.com/59956254/77247316-31ebfa00-6c30-11ea-9467-5695d16ab51e.PNG">
